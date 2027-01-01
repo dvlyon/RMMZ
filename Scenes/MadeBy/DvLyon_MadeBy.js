@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.MadeBy = DvLyon.MadeBy || {};
-DvLyon.MadeBy.version = 2.1;
+DvLyon.MadeBy.version = 2.2;
 
 /*:
 @target MZ
@@ -65,7 +65,7 @@ appreciate it!
 
 	DvLyon.MadeBy.Parameters = PluginManager.parameters('DvLyon_MadeBy')
 
-	DvLyon.MadeBy.Images = JSON.parse(DvLyon.MadeBy.Parameters['Images'])
+	DvLyon.MadeBy.Images = JSON.parse(DvLyon.MadeBy.Parameters['Images'] || '[]')
 	DvLyon.MadeBy.FadeSpeed = toNumber(DvLyon.MadeBy.Parameters['FadeSpeed'], 48)
 
 	//=============================================================================

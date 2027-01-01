@@ -38,6 +38,8 @@ Fading speed for the displayed images.
 
 ### Changelog
 
+* 2.2.0 - Jan 1, 2027
+  * Fixed an error on start when the plugin has no saved parameters.
 * 2.1.0 - Jan 1, 2027
   * Fixed the game stopping with an error when the version check can't reach the internet.
 * 2.0.0 - Jun 22

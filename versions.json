@@ -11,7 +11,7 @@
 		"name": "MadeBy Scene",
 		"priority": "normal",
 		"url": "Scenes/MadeBy/",
-		"version": 2.1
+		"version": 2.2
 	},
 	"hudCore": {
 		"filename": "DvLyon_HUD_Core.js",
