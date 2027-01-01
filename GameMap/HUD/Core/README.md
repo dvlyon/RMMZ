@@ -26,6 +26,8 @@ Simply install and activate.
 
 ### Changelog
 
+* 2.3.0 - Jan 1, 2027
+  * HUD windows now scale faces themselves, as DvLyon_Core no longer does.
 * 2.2.0 - Jan 1, 2027
   * Fixed the game stopping with an error when the version check can't reach the internet.
 * 2.1.0 - 11/08/23

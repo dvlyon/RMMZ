@@ -34,6 +34,8 @@ If active, opens the development tools on game load and refresh. Meant for game 
 
 ### Changelog
 
+* 2.4.0 - Jan 1, 2027
+  * Fixed squashed faces in the menu and battle screens. Update DvLyon_HUD_Core to 2.3.0 or later along with this version.
 * 2.3.0 - Jan 1, 2027
   * Fixed saves made before this plugin, or a plugin that depends on it, was added to the game.
 * 2.2.0 - Jan 1, 2027

@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDCore = DvLyon.HUDCore || {};
-DvLyon.HUDCore.version = 2.2;
+DvLyon.HUDCore.version = 2.3;
 
 /*:
 @target MZ
@@ -111,6 +111,18 @@ function Window_DvLyonHUD() {
 	}
 
 	Window_DvLyonHUD.prototype.refresh = function() {}
+
+	// Scales the face to the given size, where the engine would crop it
+	Window_DvLyonHUD.prototype.drawFace = function(faceName, faceIndex, x, y, width, height) {
+		width = width || ImageManager.faceWidth
+		height = height || ImageManager.faceHeight
+		const bitmap = ImageManager.loadFace(faceName)
+		const sw = ImageManager.faceWidth
+		const sh = ImageManager.faceHeight
+		const sx = (faceIndex % 4) * sw
+		const sy = Math.floor(faceIndex / 4) * sh
+		this.contents.blt(bitmap, sx, sy, sw, sh, x, y, width, height)
+	}
 
 })()
 
