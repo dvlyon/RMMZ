@@ -18,7 +18,7 @@
 		"name": "HUD Core Functions",
 		"priority": "normal",
 		"url": "GameMap/HUD/Core/",
-		"version": 2.3
+		"version": 2.4
 	},
 	"hudLeader": {
 		"filename": "DvLyon_HUD_Leader.js",

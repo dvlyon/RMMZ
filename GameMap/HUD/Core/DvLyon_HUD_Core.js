@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDCore = DvLyon.HUDCore || {};
-DvLyon.HUDCore.version = 2.3;
+DvLyon.HUDCore.version = 2.4;
 
 /*:
 @target MZ
@@ -75,6 +75,12 @@ function Window_DvLyonHUD() {
 	Scene_Map.prototype.createAllWindows = function() {
 		_Scene_Map_createAllWindows.call(this)
 		this.createDvLyonHUDWindows()
+	}
+
+	const _Scene_Map_snapForBattleBackground = Scene_Map.prototype.snapForBattleBackground
+	Scene_Map.prototype.snapForBattleBackground = function() {
+		this.terminateDvLyonHUDWindows() // Hidden for the snapshot, the next update shows them again
+		_Scene_Map_snapForBattleBackground.call(this)
 	}
 
 	Scene_Map.prototype.updateDvLyonHUDWindows = function() {}
