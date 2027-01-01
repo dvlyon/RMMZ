@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.Core = DvLyon.Core || {};
-DvLyon.Core.version = 2.3;
+DvLyon.Core.version = 2.4;
 
 /*:
 @target MZ
@@ -179,17 +179,6 @@ function Game_DvLyon() {
 	//=============================================================================
 
 	// Window_Base
-
-	Window_Base.prototype.drawFace = function(faceName, faceIndex, x, y, width, height) {
-		width = width || ImageManager.faceWidth
-		height = height || ImageManager.faceHeight
-		const bitmap = ImageManager.loadFace(faceName)
-		const sw = ImageManager.faceWidth
-		const sh = ImageManager.faceHeight
-		const sx = (faceIndex % 4) * sw
-		const sy = Math.floor(faceIndex / 4) * sh
-		this.contents.blt(bitmap, sx, sy, sw, sh, x, y, width, height)
-	}
 
 	Window_Base.prototype.drawActorFace = function(actor, x, y, width, height) {
 		this.drawFace(actor.faceName(), actor.faceIndex(), x, y, width, height)
