@@ -26,6 +26,12 @@ Simply install and activate.
 
 ### Changelog
 
+* 1.2.0 - Jan 1, 2027
+  * Fixed items being duplicated, lost or replaced when equipping, unequipping or selling.
+  * Fixed the error when an actor has to remove an item they can't equip.
+  * Fixed event commands and conditions that change or check weapons and armours.
+  * Fixed item amounts, including in shops.
+  * Weapons and armours in saves made before this plugin was added are now kept.
 * 1.1.0 - Jan 1, 2027
   * Fixed the game stopping with an error when the version check can't reach the internet.
 * 1.0.0 - 11/08/23
