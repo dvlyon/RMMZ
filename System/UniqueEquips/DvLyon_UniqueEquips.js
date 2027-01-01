@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.UniqueEquips = DvLyon.UniqueEquips || {};
-DvLyon.UniqueEquips.version = 1.1;
+DvLyon.UniqueEquips.version = 1.2;
 
 /*:
 @target MZ
@@ -79,6 +79,13 @@ function Game_DvLyonArmour() {
         return _DataManager_isArmor.call(this, item) || (item && item._armourId > 0)
     }
 
+    const _DataManager_extractSaveContents = DataManager.extractSaveContents
+    DataManager.extractSaveContents = function(contents) {
+        _DataManager_extractSaveContents.call(this, contents)
+        $gameParty.convertToUniqueEquips()
+        $gameActors.convertToUniqueEquips()
+    }
+
 	//=============================================================================
 	// Objects
 	//=============================================================================
@@ -106,6 +113,19 @@ function Game_DvLyonArmour() {
     Game_DvLyonUniqueEquip.prototype.uniqueObject = function() {
         return { ...this.baseObject() }
 	}
+
+    // True for the unique item itself, or for the database item it's based on
+    Game_DvLyonUniqueEquip.prototype.matches = function(item) {
+        if (!item) {
+            return false
+        } else if (item._uniqueEquipId !== undefined) {
+            return this._uniqueEquipId === item._uniqueEquipId
+        } else if (DataManager.isWeapon(item)) {
+            return this._weaponId === item.id
+        } else {
+            return DataManager.isArmor(item) && this._armourId === item.id
+        }
+    }
 
     //-----------------------------------------------------------------------------
 	// Game_DvLyonWeapon
@@ -159,25 +179,48 @@ function Game_DvLyonArmour() {
 	}
 
     Game_DvLyon.prototype.weapons = function() {
-		return this._uniqueEquips.map(uE => uE._weaponId > 0)
+		return this._uniqueEquips.filter(uE => uE._weaponId > 0).map(uE => uE.object())
 	}
 
     Game_DvLyon.prototype.armours = function() {
-		return this._uniqueEquips.map(uE => uE._armourId > 0)
+		return this._uniqueEquips.filter(uE => uE._armourId > 0).map(uE => uE.object())
 	}
+
+    Game_DvLyon.prototype.findUniqueEquip = function(item) {
+        return this._uniqueEquips.find(uE => uE.matches(item))
+    }
+
+    Game_DvLyon.prototype.countUniqueEquips = function(item) {
+        return this._uniqueEquips.filter(uE => uE.matches(item)).length
+    }
+
+    Game_DvLyon.prototype.createUniqueEquip = function(isWeapon, itemId) {
+        return isWeapon ? new Game_DvLyonWeapon(itemId) : new Game_DvLyonArmour(itemId)
+    }
+
+    Game_DvLyon.prototype.addUniqueEquip = function(uniqueEquip) {
+        this._uniqueEquips.push(uniqueEquip)
+    }
 
     Game_DvLyon.prototype.getUniqueEquip = function(uniqueEquipId) {
         return this._uniqueEquips.find(ue => ue._uniqueEquipId === uniqueEquipId)
     }
 
     Game_DvLyon.prototype.gainUniqueEquip = function(isWeapon, itemId) {
-        let uniqueEquip = isWeapon ? new Game_DvLyonWeapon(itemId) : new Game_DvLyonArmour(itemId)
-        this._uniqueEquips.push(uniqueEquip)
+        this.addUniqueEquip(this.createUniqueEquip(isWeapon, itemId))
 	}
 
     Game_DvLyon.prototype.loseUniqueEquip = function(uniqueEquipId) {
         const index = this._uniqueEquips.findIndex(ue => ue._uniqueEquipId === uniqueEquipId)
-        this._uniqueEquips.splice(index, 1)
+        if (index >= 0) {
+            this._uniqueEquips.splice(index, 1)
+        }
+    }
+
+    // Game_Actors
+
+    Game_Actors.prototype.convertToUniqueEquips = function() {
+        this._data.filter(actor => actor).forEach(actor => actor.convertToUniqueEquips())
     }
 
     // Game_Actor
@@ -188,11 +231,7 @@ function Game_DvLyonArmour() {
         this._equips = []
         for (let i = 0; i < maxSlots; i++) {
             if (equips[i]) {
-                if (slots[i] === 1) {
-                    this._equips.push(new Game_DvLyonWeapon(equips[i]))
-                } else {
-                    this._equips.push(new Game_DvLyonArmour(equips[i]))
-                }
+                this._equips.push($gameDvLyon.createUniqueEquip(slots[i] === 1, equips[i]))
             } else {
                 this._equips.push(null)
             }
@@ -205,21 +244,106 @@ function Game_DvLyonArmour() {
         return this._equips.map(item => item ? item.object() : null)
     }
 
-    Game_Actor.prototype.changeEquip = function(slotId, item) {
-        const newItem = item ? $gameDvLyon.getUniqueEquip(item._uniqueEquipId) : null
-        if (this.tradeItemWithParty(item, this.equips()[slotId]) && (!item || this.equipSlots()[slotId] === item.etypeId)) {
-            this._equips[slotId] = newItem
-            this.refresh()
-        }
+    // Equips saved before this plugin was added are Game_Item objects
+    Game_Actor.prototype.convertToUniqueEquips = function() {
+        this._equips = this._equips.map(equip => {
+            if (equip instanceof Game_Item) {
+                return equip.object() ? $gameDvLyon.createUniqueEquip(equip.isWeapon(), equip.itemId()) : null
+            } else {
+                return equip || null
+            }
+        })
     }
-    
+
+    Game_Actor.prototype.changeEquip = function(slotId, item) {
+        const newEquip = item ? $gameDvLyon.findUniqueEquip(item) : null
+        if (item && (!newEquip || this.equipSlots()[slotId] !== item.etypeId)) {
+            return
+        }
+        if (newEquip) {
+            $gameDvLyon.loseUniqueEquip(newEquip._uniqueEquipId)
+        }
+        this.returnEquipToParty(slotId)
+        this._equips[slotId] = newEquip
+        this.refresh()
+    }
+
     Game_Actor.prototype.forceChangeEquip = function(slotId, item) {
-        this._equips[slotId] = item ? $gameDvLyon.getUniqueEquip(item._uniqueEquipId) : null
+        if (item) {
+            const uniqueEquip = $gameDvLyon.getUniqueEquip(item._uniqueEquipId)
+            this._equips[slotId] = uniqueEquip || $gameDvLyon.createUniqueEquip(DataManager.isWeapon(item), item.id)
+        } else {
+            this._equips[slotId] = null
+        }
         this.releaseUnequippableItems(true)
         this.refresh()
     }
 
+    Game_Actor.prototype.returnEquipToParty = function(slotId) {
+        if (this._equips[slotId]) {
+            $gameDvLyon.addUniqueEquip(this._equips[slotId])
+        }
+        this._equips[slotId] = null
+        $gameMap.requestRefresh()
+    }
+
+    Game_Actor.prototype.hasWeapon = function(weapon) {
+        return this.isEquipped(weapon)
+    }
+
+    Game_Actor.prototype.hasArmor = function(armor) {
+        return this.isEquipped(armor)
+    }
+
+    Game_Actor.prototype.isEquipped = function(item) {
+        return this._equips.some(equip => equip && equip.matches(item))
+    }
+
+    Game_Actor.prototype.discardEquip = function(item) {
+        const slotId = this._equips.findIndex(equip => equip && equip.matches(item))
+        if (slotId >= 0) {
+            this._equips[slotId] = null
+        }
+    }
+
+    Game_Actor.prototype.releaseUnequippableItems = function(forcing) {
+        for (;;) {
+            const slots = this.equipSlots()
+            const equips = this.equips()
+            let changed = false
+            for (let i = 0; i < equips.length; i++) {
+                const item = equips[i]
+                if (item && (!this.canEquip(item) || item.etypeId !== slots[i])) {
+                    if (!forcing) {
+                        this.returnEquipToParty(i)
+                    }
+                    this._equips[i] = null
+                    changed = true
+                }
+            }
+            if (!changed) {
+                break
+            }
+        }
+    }
+
     // Game_Party
+
+    // Items saved before this plugin was added are kept as amounts
+    Game_Party.prototype.convertToUniqueEquips = function() {
+        for (const [id, amount] of Object.entries(this._weapons)) {
+            for (let i = 0; i < amount; i++) {
+                $gameDvLyon.gainUniqueEquip(true, Number(id))
+            }
+        }
+        for (const [id, amount] of Object.entries(this._armors)) {
+            for (let i = 0; i < amount; i++) {
+                $gameDvLyon.gainUniqueEquip(false, Number(id))
+            }
+        }
+        this._weapons = {}
+        this._armors = {}
+    }
 
     Game_Party.prototype.weapons = function() {
         return $gameDvLyon.weapons()
@@ -236,34 +360,34 @@ function Game_DvLyonArmour() {
     const _Game_Party_numItems = Game_Party.prototype.numItems
     Game_Party.prototype.numItems = function(item) {
         if (DataManager.isWeapon(item) || DataManager.isArmor(item)) {
-            return !!$gameDvLyon.getNextUniqueEquipId(item._uniqueEquipId) ? 1 : 0
+            return $gameDvLyon.countUniqueEquips(item)
         } else {
             return _Game_Party_numItems.call(this, item)
         }
     }
 
-    const _Game_Party_hasItem = Game_Party.prototype.hasItem
-    Game_Party.prototype.hasItem = function(item, includeEquip) {
+    Game_Party.prototype.isAnyMemberEquipped = function(item) {
         if (DataManager.isWeapon(item) || DataManager.isArmor(item)) {
-            return !!$gameDvLyon.getNextUniqueEquipId(item._uniqueEquipId)
+            return this.members().some(actor => actor.isEquipped(item))
         } else {
-            return _Game_Party_hasItem.call(this, item, includeEquip)
+            return false
         }
     }
 
     const _Game_Party_gainItem = Game_Party.prototype.gainItem
     Game_Party.prototype.gainItem = function(item, amount, includeEquip) {
-        if (amount < 0 && (DataManager.isWeapon(item) || DataManager.isArmor(item)) && item._uniqueEquipId) {
-            $gameDvLyon.loseUniqueEquip(item._uniqueEquipId)
-            $gameMap.requestRefresh()
-        } else if (DataManager.isWeapon(item)) {
-            for (let i = 0; i < amount; i++) {
-                $gameDvLyon.gainUniqueEquip(true, item.id)
+        if (DataManager.isWeapon(item) || DataManager.isArmor(item)) {
+            const space = this.maxItems(item) - this.numItems(item)
+            for (let i = 0; i < Math.min(amount, space); i++) {
+                $gameDvLyon.gainUniqueEquip(DataManager.isWeapon(item), item.id)
             }
-            $gameMap.requestRefresh()
-        } else if (DataManager.isArmor(item)) {
-            for (let i = 0; i < amount; i++) {
-                $gameDvLyon.gainUniqueEquip(false, item.id)
+            let remaining = -amount
+            while (remaining > 0 && this.numItems(item) > 0) {
+                $gameDvLyon.loseUniqueEquip($gameDvLyon.findUniqueEquip(item)._uniqueEquipId)
+                remaining--
+            }
+            if (includeEquip && remaining > 0) {
+                this.discardMembersEquip(item, remaining)
             }
             $gameMap.requestRefresh()
         } else {
