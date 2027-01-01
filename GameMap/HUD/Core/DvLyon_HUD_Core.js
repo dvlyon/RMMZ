@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDCore = DvLyon.HUDCore || {};
-DvLyon.HUDCore.version = 2;
+DvLyon.HUDCore.version = 2.2;
 
 /*:
 @target MZ
@@ -134,6 +134,7 @@ function versionChecker() {
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()

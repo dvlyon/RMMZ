@@ -4,55 +4,55 @@
 		"name": "Core Functions",
 		"priority": "high",
 		"url": "Utils/Core/",
-		"version": 2.1
+		"version": 2.2
 	},
     "madeBy": {
 		"filename": "DvLyon_MadeBy.js",
 		"name": "MadeBy Scene",
 		"priority": "normal",
 		"url": "Scenes/MadeBy/",
-		"version": 2
+		"version": 2.1
 	},
 	"hudCore": {
 		"filename": "DvLyon_HUD_Core.js",
 		"name": "HUD Core Functions",
 		"priority": "normal",
 		"url": "GameMap/HUD/Core/",
-		"version": 2
+		"version": 2.2
 	},
 	"hudLeader": {
 		"filename": "DvLyon_HUD_Leader.js",
 		"name": "Party Leader HUD",
 		"priority": "normal",
 		"url": "GameMap/HUD/Leader/",
-		"version": 2
+		"version": 2.1
 	},
 	"hudMap": {
 		"filename": "DvLyon_HUD_Map.js",
 		"name": "Map Name HUD",
 		"priority": "normal",
 		"url": "GameMap/HUD/Map/",
-		"version": 2
+		"version": 2.1
 	},
 	"hudGold": {
 		"filename": "DvLyon_HUD_Gold.js",
 		"name": "Currency HUD",
 		"priority": "normal",
 		"url": "GameMap/HUD/Gold/",
-		"version": 2
+		"version": 2.1
 	},
 	"hudParty": {
 		"filename": "DvLyon_HUD_Party.js",
 		"name": "Party HUD",
 		"priority": "normal",
 		"url": "GameMap/HUD/Party/",
-		"version": 2
+		"version": 2.1
 	},
 	"uniqueEquips": {
 		"filename": "DvLyon_UniqueEquips.js",
 		"name": "Unique Equips",
 		"priority": "new",
 		"url": "System/UniqueEquips/",
-		"version": 1
+		"version": 1.1
 	}
 }

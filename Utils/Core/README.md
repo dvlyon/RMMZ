@@ -34,6 +34,8 @@ If active, opens the development tools on game load and refresh. Meant for game 
 
 ### Changelog
 
+* 2.2.0 - Jan 1, 2027
+  * Fixed the game stopping with an error when the version check can't reach the internet.
 * 2.0.0 - Jun 22
   * Project cleanup.
 * 1.2.0 - Sep 16, 2020

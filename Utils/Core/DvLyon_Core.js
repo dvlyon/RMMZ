@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.Core = DvLyon.Core || {};
-DvLyon.Core.version = 2.1;
+DvLyon.Core.version = 2.2;
 
 /*:
 @target MZ
@@ -286,6 +286,7 @@ function versionChecker() {
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()
