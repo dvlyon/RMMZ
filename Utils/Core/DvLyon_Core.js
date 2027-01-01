@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.Core = DvLyon.Core || {};
-DvLyon.Core.version = 2.2;
+DvLyon.Core.version = 2.3;
 
 /*:
 @target MZ
@@ -120,7 +120,8 @@ function Game_DvLyon() {
 	const _DataManager_extractSaveContents = DataManager.extractSaveContents
 	DataManager.extractSaveContents = function(contents) {
 		_DataManager_extractSaveContents.call(this, contents)
-		$gameDvLyon = contents.dvlyon
+		// Saves made before a plugin was added lack some or all of its data
+		$gameDvLyon = Object.assign(new Game_DvLyon(), contents.dvlyon)
 	}
 
 	// ImageManager
