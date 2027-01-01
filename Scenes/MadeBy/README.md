@@ -38,6 +38,8 @@ Fading speed for the displayed images.
 
 ### Changelog
 
+* 2.1.0 - Jan 1, 2027
+  * Fixed the game stopping with an error when the version check can't reach the internet.
 * 2.0.0 - Jun 22
   * Project cleanup.
 * 1.0.0 - Sep 16, 2020

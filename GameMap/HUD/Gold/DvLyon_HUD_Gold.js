@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDGold = DvLyon.HUDGold || {};
-DvLyon.HUDGold.version = 2;
+DvLyon.HUDGold.version = 2.1;
 
 /*:
 @target MZ
@@ -215,10 +215,11 @@ function versionChecker() {
 	})
 	.then(function(body) {
 		if (body && body.hudGold && (body.hudGold.version > DvLyon.HUDGold.version)) {
-			const text = 'An updated version of DvLyon_HUD_Gold is available at https://dvlyon.com/plugins/rmmz/hudGold'
+			const text = 'An updated version of DvLyon_HUD_Gold is available at https://dvlyon.com/rmmz/plugins/hudGold'
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()

@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.UniqueEquips = DvLyon.UniqueEquips || {};
-DvLyon.UniqueEquips.version = 1;
+DvLyon.UniqueEquips.version = 1.1;
 
 /*:
 @target MZ
@@ -314,6 +314,7 @@ function versionChecker() {
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()

@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDLeader = DvLyon.HUDLeader || {};
-DvLyon.HUDLeader.version = 2;
+DvLyon.HUDLeader.version = 2.1;
 
 /*:
 @target MZ
@@ -268,6 +268,7 @@ function versionChecker() {
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()

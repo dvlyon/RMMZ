@@ -60,6 +60,8 @@ True/False (Show/Hide) to show/hide the map HUD window.
 
 ### Changelog
 
+* 2.1.0 - Jan 1, 2027
+  * Fixed the game stopping with an error when the version check can't reach the internet.
 * 2.0.0 - Jun 22
   * Project cleanup.
 * 1.1.0 - Sep 13, 2020

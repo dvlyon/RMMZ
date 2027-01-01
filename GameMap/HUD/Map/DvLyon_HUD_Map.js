@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.HUDMap = DvLyon.HUDMap || {};
-DvLyon.HUDMap.version = 2;
+DvLyon.HUDMap.version = 2.1;
 
 /*:
 @target MZ
@@ -211,6 +211,7 @@ function versionChecker() {
 			console.info(text)
 		}
 	})
+	.catch(() => {}) // An unhandled rejection would stop the game
 }
 
 versionChecker()

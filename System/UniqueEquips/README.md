@@ -26,6 +26,8 @@ Simply install and activate.
 
 ### Changelog
 
+* 1.1.0 - Jan 1, 2027
+  * Fixed the game stopping with an error when the version check can't reach the internet.
 * 1.0.0 - 11/08/23
   * Release.
 
