@@ -61,5 +61,12 @@
 		"priority": "new",
 		"url": "System/UniqueEquips/",
 		"version": 1.2
+	},
+	"screenshots": {
+		"filename": "DvLyon_Screenshots.js",
+		"name": "Screenshots",
+		"priority": "new",
+		"url": "System/Screenshots/",
+		"version": 1
 	}
 }
