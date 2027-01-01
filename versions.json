@@ -48,6 +48,13 @@
 		"url": "GameMap/HUD/Party/",
 		"version": 2.1
 	},
+	"names": {
+		"filename": "DvLyon_Names.js",
+		"name": "Event Names",
+		"priority": "new",
+		"url": "GameMap/Names/",
+		"version": 1
+	},
 	"uniqueEquips": {
 		"filename": "DvLyon_UniqueEquips.js",
 		"name": "Unique Equips",
