@@ -11,6 +11,7 @@ DvLyon's free, MPL-2.0 plugins for RPG Maker MZ. Each plugin is one plain JavaSc
 | `DvLyon_Core` | `Utils/Core/` | none |
 | `DvLyon_MadeBy` | `Scenes/MadeBy/` | Core |
 | `DvLyon_UniqueEquips` | `System/UniqueEquips/` | Core |
+| `DvLyon_Screenshots` | `System/Screenshots/` | none |
 | `DvLyon_HUD_Core` | `GameMap/HUD/Core/` | Core |
 | `DvLyon_HUD_Leader` | `GameMap/HUD/Leader/` | HUD Core |
 | `DvLyon_HUD_Map` | `GameMap/HUD/Map/` | HUD Core |
