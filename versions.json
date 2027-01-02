@@ -68,5 +68,12 @@
 		"priority": "new",
 		"url": "System/Screenshots/",
 		"version": 1
+	},
+	"monsterBoxCore": {
+		"filename": "DvLyon_MonsterBoxCore.js",
+		"name": "Monster Box Core",
+		"priority": "new",
+		"url": "System/MonsterBox/Core/",
+		"version": 1
 	}
 }
